@@ -64,6 +64,23 @@
 | `LuaLockAccessor.java` (new) | interface to get that lock |
 | common | avatars are looked up with `AvatarManager.getLoadedAvatar` — `getAvatarForPlayer` has a backend-fetch side effect and must not be called per voice packet |
 
+## 26.4 branch (test build)
+
+There is a separate test branch, [`26.4`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/26.4), for Minecraft **26.4**.
+`main` (1.21.8) is unchanged, and this README is kept identical on both branches (`main` and `26.4`).
+
+| Item | Value |
+|---|---|
+| Minecraft | 26.4 (Fabric) |
+| Java | 25 |
+| Mod version | `2.0.0.2+26.4` — the same code as `main`; only the build setup moved to 26.4 |
+| Target Figura | The `26.4` branch of MCmod_Figura_quadaFork (`0.1.6.25+26.4`) |
+| Requires | Simple Voice Chat `2.6.27+26.4` (built against the API `2.6.0`) |
+| Release | Not yet — it will be `v2.0.0.2+26.4`, not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
+
+- Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.2+26.4.jar`
+- The empty access widener of `main` is gone on this branch.
+
 ## Building
 
 ```bash
@@ -144,6 +161,23 @@
 | `mixin/FiguraLuaRuntimeMixin.java` (새) | `FiguraLuaRuntime.run` · `init` 을 아바타별 `ReentrantLock` 으로 감싼다(`@WrapMethod`) — Lua 가 도는 입구가 이 둘뿐이다 |
 | `LuaLockAccessor.java` (새) | 그 잠금을 꺼내는 인터페이스 |
 | 공통 | 아바타는 `AvatarManager.getLoadedAvatar` 로 찾는다 — `getAvatarForPlayer` 는 백엔드 조회 부작용이 있어 음성 패킷마다 부르면 안 된다 |
+
+## 26.4 가지 (시험판)
+
+Minecraft **26.4** 용 시험 가지 [`26.4`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/26.4) 가 따로 있다.
+main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4`)에 같은 글로 둔다.
+
+| 항목 | 값 |
+|---|---|
+| 게임 버전 | Minecraft 26.4 (Fabric) |
+| Java | 25 |
+| 모드 버전 | `2.0.0.2+26.4` — 코드는 main 과 같다 · 빌드 틀만 26.4 로 옮겼다 |
+| 대상 Figura | MCmod_Figura_quadaFork 의 `26.4` 가지 (`0.1.6.25+26.4`) |
+| 의존 | Simple Voice Chat `2.6.27+26.4` (API `2.6.0` 으로 빌드) |
+| 릴리스 | 아직 없다 — `v2.0.0.2+26.4` 로 낸다 · 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
+
+- 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.2+26.4.jar`
+- main 의 빈 접근 확장(access widener)은 이 가지에 없다.
 
 ## 빌드
 
