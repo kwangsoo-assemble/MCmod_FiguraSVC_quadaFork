@@ -73,13 +73,18 @@ There is a separate test branch, [`26.4`](https://github.com/kwangsoo-assemble/M
 |---|---|
 | Minecraft | 26.4 (Fabric) |
 | Java | 25 |
-| Mod version | `2.0.0.2+26.4` — the same code as `main`; only the build setup moved to 26.4 |
+| Mod version | `2.0.0.3+26.4` — the `main` code plus the voice level API (below); the build setup is 26.4 |
 | Target Figura | The `26.4` branch of MCmod_Figura_quadaFork (`0.1.6.25+26.4`) |
 | Requires | Simple Voice Chat `2.6.27+26.4` (built against the API `2.6.0`) |
-| Release | Not yet — it will be `v2.0.0.2+26.4`, not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
+| Release | Not yet — it will be `v2.0.0.3+26.4`, not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
 
-- Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.2+26.4.jar`
+- Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
 - The empty access widener of `main` is gone on this branch.
+- **Voice level (`2.0.0.3`)** — only the math was taken from upstream `main`'s "Voice changing API". The voice thread and lock design above stays the same.
+    - `svc:getLevel(pcm)` → 0 to 1 — RMS turned into dBFS (-127 to 0), then `(dBFS + 127) / 127` · accepts PCM tables that start at 0 or at 1
+    - `svc:smoothing(level, sensitivity)` → 0 to 1 — `sensitivity × level + (1 - sensitivity) × previous` · starts again from 0 after 1 second without a call
+    - Extra arguments at the end of the events (old avatars keep working): `HOST_MICROPHONE(pcm, level, whispering)` · `svc.microphone(pcm, level, whispering)` · `MICROPHONE(name, pcm, level)`
+    - Differences from upstream: the RMS is measured correctly (upstream reads about 3 dB louder) · the global stays `svc` · changing received audio and `change_pitch` were not taken
 
 ## Building
 
