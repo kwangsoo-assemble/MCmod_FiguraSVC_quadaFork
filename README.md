@@ -76,7 +76,7 @@ There is a separate test branch, [`26.4`](https://github.com/kwangsoo-assemble/M
 | Mod version | `2.0.0.3+26.4` — the `main` code plus the voice level API (below); the build setup is 26.4 |
 | Target Figura | The `26.4` branch of MCmod_Figura_quadaFork (`0.1.6.25+26.4`) |
 | Requires | Simple Voice Chat `2.6.27+26.4` (built against the API `2.6.0`) |
-| Release | Not yet — it will be `v2.0.0.3+26.4`, not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
+| Release | `v2.0.0.3+26.4` — not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
 
 - Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
 - The empty access widener of `main` is gone on this branch.
@@ -179,7 +179,7 @@ main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4`)에 
 | 모드 버전 | `2.0.0.3+26.4` — main 코드에 소리 크기 API 를 더했다(아래) · 빌드 틀은 26.4 |
 | 대상 Figura | MCmod_Figura_quadaFork 의 `26.4` 가지 (`0.1.6.25+26.4`) |
 | 의존 | Simple Voice Chat `2.6.27+26.4` (API `2.6.0` 으로 빌드) |
-| 릴리스 | 아직 없다 — `v2.0.0.3+26.4` 로 낸다 · 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
+| 릴리스 | `v2.0.0.3+26.4` — 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
 
 - 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
 - main 의 빈 접근 확장(access widener)은 이 가지에 없다.
