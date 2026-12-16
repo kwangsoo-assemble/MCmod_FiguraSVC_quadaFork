@@ -13,7 +13,7 @@ Simple Voice Chat ↔ Figura 연동 애드온이다. 아바타 Lua 에 주는 �
 | `events.HOST_MICROPHONE(pcm, level, whispering)` → 바꾼 `pcm` | 내가 말할 때 — 내 아바타. 돌려준 표로 **내 음성을 바꾼다** | 음성 스레드 (잠금 안에서) |
 | `events["svc.microphone"](pcm, level, whispering)` | 옛 이름 — 내가 말할 때 | 메인 스레드 (넘겨서) |
 | `svc.amplify(pcm, n)` | Lua 에서 부르는 API | 부른 쪽 |
-| `svc.get_level(pcm)` → 0 ~ 1 · `svc.smoothing(level, sensitivity)` → 0 ~ 1 | Lua 에서 부르는 API (26.4 판 2.0.0.3) | 부른 쪽 · `smoothing` 은 `synchronized` |
+| `svc:getLevel(pcm)` → 0 ~ 1 · `svc:smoothing(level, sensitivity)` → 0 ~ 1 (문서 키는 `svc.get_level` · `svc.smoothing` · Lua 는 Java 이름에 `:`) | Lua 에서 부르는 API (26.4 판 2.0.0.3) | 부른 쪽 · `smoothing` 은 `synchronized` |
 
 ★ **소리 크기 (26.4 가지 2.0.0.3 · 하네스 M97 · 2026-12-17)** — 원작 main `373bfe24` «Voice changing API» 에서 셈만 골라 옮겼다.
 - `level` 은 음성 스레드에서 Java 로 잰다(RMS → dBFS -127 ~ 0 → `(dBFS + 127) / 127`) · 뒤에 붙인 인자라 옛 아바타는 그대로 돈다
