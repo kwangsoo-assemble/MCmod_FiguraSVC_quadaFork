@@ -176,13 +176,18 @@ main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4`)에 
 |---|---|
 | 게임 버전 | Minecraft 26.4 (Fabric) |
 | Java | 25 |
-| 모드 버전 | `2.0.0.2+26.4` — 코드는 main 과 같다 · 빌드 틀만 26.4 로 옮겼다 |
+| 모드 버전 | `2.0.0.3+26.4` — main 코드에 소리 크기 API 를 더했다(아래) · 빌드 틀은 26.4 |
 | 대상 Figura | MCmod_Figura_quadaFork 의 `26.4` 가지 (`0.1.6.25+26.4`) |
 | 의존 | Simple Voice Chat `2.6.27+26.4` (API `2.6.0` 으로 빌드) |
-| 릴리스 | 아직 없다 — `v2.0.0.2+26.4` 로 낸다 · 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
+| 릴리스 | 아직 없다 — `v2.0.0.3+26.4` 로 낸다 · 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
 
-- 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.2+26.4.jar`
+- 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
 - main 의 빈 접근 확장(access widener)은 이 가지에 없다.
+- **소리 크기 (`2.0.0.3`)** — 원작 main 의 «Voice changing API» 에서 셈만 옮겼다. 음성 스레드 · 잠금 구조는 위와 같다.
+    - `svc:getLevel(pcm)` → 0 ~ 1 — RMS 를 dBFS(-127 ~ 0)로 바꿔 `(dBFS + 127) / 127` · PCM 표는 0 번부터 · 1 번부터 둘 다 받는다
+    - `svc:smoothing(level, sensitivity)` → 0 ~ 1 — `sensitivity × level + (1 - sensitivity) × 앞 값` · 1 초 안 부르면 0 부터
+    - 이벤트 뒤에 인자를 붙였다(옛 아바타는 그대로): `HOST_MICROPHONE(pcm, level, whispering)` · `svc.microphone(pcm, level, whispering)` · `MICROPHONE(name, pcm, level)`
+    - 원작과 다른 점: RMS 를 바르게 잰다(원작은 약 3 dB 크다) · 전역 이름은 `svc` 그대로 · 받는 소리 바꾸기 · `change_pitch` 는 안 옮겼다
 
 ## 빌드
 
