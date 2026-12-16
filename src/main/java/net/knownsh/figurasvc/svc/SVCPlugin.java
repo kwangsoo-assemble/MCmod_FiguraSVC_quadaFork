@@ -19,6 +19,7 @@ import org.figuramc.figura.lua.FiguraLuaRuntime;
 import org.figuramc.figura.lua.api.event.LuaEvent;
 import org.luaj.vm2.LuaString;
 import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Varargs;
 
 import java.util.UUID;
@@ -67,6 +68,7 @@ public class SVCPlugin implements VoicechatPlugin {
         if (((EventAccessor) speakingPlayer.luaRuntime.events).FiguraSVC$getMicrophoneEvent().__len() <= 0) return;
 
         short[] pcm = event.getRawAudio().clone(); // 음성 채팅이 배열을 다시 쓸 수 있어 복사해서 넘긴다
+        double voiceLevel = VoiceLevel.of(pcm);
         Minecraft.getInstance().execute(() -> {
             // 넘어오는 사이에 아바타가 바뀌었을 수 있다 — 다시 찾는다
             Avatar avatar = AvatarManager.getLoadedAvatar(speaker);
@@ -82,7 +84,8 @@ public class SVCPlugin implements VoicechatPlugin {
                     microphoneEvent,
                     avatar.render,
                     LuaString.valueOf(player.getName().getString()),
-                    pcmLuaEncode(pcm));
+                    pcmLuaEncode(pcm),
+                    LuaValue.valueOf(voiceLevel));
         });
     }
 
@@ -115,7 +118,9 @@ public class SVCPlugin implements VoicechatPlugin {
         try {
             // 잠금을 기다리는 사이 리로드 · 스크립트 오류로 런타임이 바뀌었으면 손대지 않는다
             if (localPlayer.luaRuntime != runtime || !localPlayer.loaded) return;
-            Varargs newPCM = runtime.run(microphoneEvent, localPlayer.render, pcmLuaEncode(event.getRawAudio()));
+            short[] raw = event.getRawAudio();
+            Varargs newPCM = runtime.run(microphoneEvent, localPlayer.render, pcmLuaEncode(raw),
+                    LuaValue.valueOf(VoiceLevel.of(raw)), LuaValue.valueOf(event.isWhispering()));
 
             // set new audio PCM
             try {

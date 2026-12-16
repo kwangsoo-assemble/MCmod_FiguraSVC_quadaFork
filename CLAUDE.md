@@ -9,10 +9,16 @@ Simple Voice Chat ↔ Figura 연동 애드온이다. 아바타 Lua 에 주는 �
 
 | 이름 | 언제 | 어느 스레드에서 도나 (이 판) |
 |---|---|---|
-| `events.MICROPHONE(name, pcm)` | 다른 플레이어의 음성이 들어올 때 — **그 사람의** 아바타 | 메인 스레드 (넘겨서) |
-| `events.HOST_MICROPHONE(pcm)` → 바꾼 `pcm` | 내가 말할 때 — 내 아바타. 돌려준 표로 **내 음성을 바꾼다** | 음성 스레드 (잠금 안에서) |
-| `events["svc.microphone"](pcm)` | 옛 이름 — 내가 말할 때 | 메인 스레드 (넘겨서) |
+| `events.MICROPHONE(name, pcm, level)` | 다른 플레이어의 음성이 들어올 때 — **그 사람의** 아바타 | 메인 스레드 (넘겨서) |
+| `events.HOST_MICROPHONE(pcm, level, whispering)` → 바꾼 `pcm` | 내가 말할 때 — 내 아바타. 돌려준 표로 **내 음성을 바꾼다** | 음성 스레드 (잠금 안에서) |
+| `events["svc.microphone"](pcm, level, whispering)` | 옛 이름 — 내가 말할 때 | 메인 스레드 (넘겨서) |
 | `svc.amplify(pcm, n)` | Lua 에서 부르는 API | 부른 쪽 |
+| `svc.get_level(pcm)` → 0 ~ 1 · `svc.smoothing(level, sensitivity)` → 0 ~ 1 | Lua 에서 부르는 API (26.4 판 2.0.0.3) | 부른 쪽 · `smoothing` 은 `synchronized` |
+
+★ **소리 크기 (26.4 가지 2.0.0.3 · 하네스 M97 · 2026-12-17)** — 원작 main `373bfe24` «Voice changing API» 에서 셈만 골라 옮겼다.
+- `level` 은 음성 스레드에서 Java 로 잰다(RMS → dBFS -127 ~ 0 → `(dBFS + 127) / 127`) · 뒤에 붙인 인자라 옛 아바타는 그대로 돈다
+- 원작과 다른 점: RMS 를 바르게 잰다(원작은 `샘플 수 / 2` 로 나눠 약 3 dB 크다) · 이벤트 인자 꼴은 그대로(원작은 `HOST_MICROPHONE` 에 표 대신 사건 객체를 넘긴다) · 전역 이름 `svc` 그대로(원작은 `voice`) · `smoothing` 은 런타임마다 하나 · 1 초 안 불리면 0 부터
+- 안 옮긴 것: 음성 스레드에서 곧장 `avatar.run`(위 ★★ 결함을 되살린다) · `getAvatarForPlayer` 를 패킷마다 · 받는 소리마다 로그 · `voice.change_pitch`(단순 다시 뽑기) · 받는 소리 바꾸기(`MICROPHONE` 반환값 — 메인 스레드로 넘겨 쓸 수 없다)
 
 ## ★★ 이 판에서 바꾼 것 — 음성 스레드가 아바타 Lua 를 동시에 돌리지 않게 (2026-09-30)
 

@@ -44,6 +44,42 @@ public class FiguraSVCAPI {
         return result;
     }
 
+    /** smoothing 이 이만큼 안 불리면 0 부터 다시 — 말이 끊긴 뒤 옛 값이 남지 않게(원작과 같은 1 초) */
+    private static final long SMOOTHING_RESET_NS = 1_000_000_000L;
+    private double smoothed;
+    private long smoothedAt;
+
+    @LuaWhitelist
+    @LuaMethodDoc(
+            overloads = @LuaMethodOverload(
+                    argumentTypes = LuaTable.class,
+                    argumentNames = "pcm"
+            ),
+            value = "svc.get_level"
+    )
+    public double getLevel(@LuaNotNil LuaTable pcm) {
+        return VoiceLevel.of(pcm);
+    }
+
+    // ⚠ HOST_MICROPHONE(음성 스레드 · 아바타 잠금 안)과 메인 스레드 양쪽에서 불릴 수 있다
+    @LuaWhitelist
+    @LuaMethodDoc(
+            overloads = @LuaMethodOverload(
+                    argumentTypes = {Number.class, Number.class},
+                    argumentNames = {"level", "sensitivity"}
+            ),
+            value = "svc.smoothing"
+    )
+    public synchronized double smoothing(@LuaNotNil Number level, @LuaNotNil Number sensitivity) {
+        long now = System.nanoTime();
+        if (now - smoothedAt > SMOOTHING_RESET_NS)
+            smoothed = 0;
+        double k = Math.max(0.0, Math.min(1.0, sensitivity.doubleValue()));
+        smoothed = k * level.doubleValue() + (1 - k) * smoothed;
+        smoothedAt = now;
+        return smoothed;
+    }
+
     @LuaWhitelist
     @LuaMethodDoc(value = "svc.test")
     public void test() {

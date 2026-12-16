@@ -3,6 +3,7 @@ package net.knownsh.figurasvc.legacy;
 import com.mojang.datafixers.util.Pair;
 import de.maxhenkel.voicechat.api.events.ClientSoundEvent;
 import net.knownsh.figurasvc.EventAccessor;
+import net.knownsh.figurasvc.svc.VoiceLevel;
 import net.minecraft.client.Minecraft;
 import org.figuramc.figura.FiguraMod;
 import org.figuramc.figura.avatar.Avatar;
@@ -14,6 +15,7 @@ import org.figuramc.figura.lua.api.event.LuaEvent;
 import org.figuramc.figura.lua.docs.LuaFieldDoc;
 import org.luaj.vm2.LuaNumber;
 import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -55,6 +57,8 @@ public class VoiceChatEventLegacy implements FiguraEvent {
         if (((EventAccessor) avatar.luaRuntime.events).FiguraSVC$getMicrophoneEventLegacy().__len() <= 0) return;
 
         short[] pcm = event.getRawAudio().clone(); // 음성 채팅이 배열을 다시 쓸 수 있어 복사해서 넘긴다
+        double level = VoiceLevel.of(pcm);
+        boolean whispering = event.isWhispering();
         Minecraft.getInstance().execute(() -> {
             // 넘어오는 사이에 아바타가 바뀌었을 수 있다 — 다시 찾는다
             Avatar current = AvatarManager.getLoadedAvatar(owner);
@@ -66,7 +70,7 @@ public class VoiceChatEventLegacy implements FiguraEvent {
             for (int i = 0; i < pcm.length; i++) {
                 pCMTable.set(i, LuaNumber.valueOf(pcm[i]));
             }
-            current.run(legacyMicrophoneEvent, current.tick, pCMTable);
+            current.run(legacyMicrophoneEvent, current.tick, pCMTable, LuaValue.valueOf(level), LuaValue.valueOf(whispering));
         });
     }
 }
