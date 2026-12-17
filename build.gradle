@@ -29,7 +29,7 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	// 커스텀 Figura 포크 (../figura_core_internal_26.4 빌드 산출물을 .libs 에 복사) — 런타임에는 게임의 Figura 가 쓴다
+	// 커스텀 Figura 포크 (../figura_core_internal_26.4.1 빌드 산출물을 .libs 에 복사) — 런타임에는 게임의 Figura 가 쓴다
 	compileOnly files(".libs/${project.figura_jar}")
 	compileOnly "com.github.FiguraMC.luaj:luaj-core:${project.luaj_version}"
 	compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}"
