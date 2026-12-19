@@ -2,7 +2,7 @@
 
 원본: `github.com/KnownSH/FiguraSVC` (= `FiguraSVC-v2`, 이름만 바뀐 같은 저장소) — **`1.21.4` 브랜치 `9d4b743`** 을 2026-09-30 에 받았다.
 라이선스 LGPL-2.1 (`LICENSE`). GitHub `kwangsoo-assemble/MCmod_FiguraSVC_quadaFork`(공개 · 2026-10-12) — 이 작업본을 그대로 올린다
-(하네스 `projects/mc_repositories/tools/repos.py publish figurasvc` 로만 · README 한글 원본은 하네스 `readme_ko/`).
+(하네스 `projects/mc_repositories/tools/repos.py publish figurasvc` 로만 · README 는 영어 겉장 · 자세한 것은 위키 — 원본은 하네스 `projects/mc_repositories/wiki/<레포 이름>/` → `repos.py wiki figurasvc`).
 업스트림을 다시 볼 때: `git fetch https://github.com/KnownSH/FiguraSVC 1.21.4`
 
 Simple Voice Chat ↔ Figura 연동 애드온이다. 아바타 Lua 에 주는 것:
