@@ -11,6 +11,8 @@
 > AI coding assistant (Claude Code) and checked by the maintainer in real use. Before reporting a problem upstream,
 > please make sure it is not caused by this fork.
 
+> **Builds** — `main` is the Minecraft 26.4.1 build (see "26.4.1 build (main)" below) · the 1.21.8 build is on the [`1.21.8`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/1.21.8) branch.
+
 ## At a glance
 
 | Item | Value |
@@ -64,22 +66,22 @@
 | `LuaLockAccessor.java` (new) | interface to get that lock |
 | common | avatars are looked up with `AvatarManager.getLoadedAvatar` — `getAvatarForPlayer` has a backend-fetch side effect and must not be called per voice packet |
 
-## 26.4.1 branch (test build)
+## 26.4.1 build (main)
 
-There is a separate test branch, [`26.4.1`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/26.4.1), for Minecraft **26.4.1**.
-`main` (1.21.8) is unchanged, and this README is kept identical on both branches (`main` and `26.4.1`).
+Since 2026-12-18, `main` is the Minecraft **26.4.1** build. The 1.21.8 build moved to the [`1.21.8`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/1.21.8) branch.
+This README is kept identical on both branches (`main` and `1.21.8`). Outside this section it describes the 1.21.8 build; this section lists what differs on 26.4.1.
 
 | Item | Value |
 |---|---|
 | Minecraft | 26.4.1 (Fabric) |
 | Java | 25 |
-| Mod version | `2.0.0.3+26.4` — the `main` code plus the voice level API (below); the build setup is 26.4.1 |
-| Target Figura | The `26.4.1` branch of MCmod_Figura_quadaFork (`0.1.6.25+26.4`) |
+| Mod version | `2.0.0.3+26.4.1` — the 1.21.8 code plus the voice level API (below); the build setup is 26.4.1 |
+| Target Figura | `main` of MCmod_Figura_quadaFork (26.4.1 · built against the `0.1.6.25+26.4` jar) |
 | Requires | Simple Voice Chat `2.6.27+26.4` (built against the API `2.6.0`) |
-| Release | `v2.0.0.3+26.4` — not marked as "Latest", so it does not get mixed up with the 1.21.8 releases |
+| Release | `v2.0.0.3+26.4.1` (2026-12-20) — "Latest" on `main` · 1.21.8 releases use tags without a suffix |
 
-- Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
-- The empty access widener of `main` is gone on this branch.
+- Build: JDK 25 · Loom 1.19.7 without mappings (26.x is not obfuscated) · Gradle 9.8 · put `figura-0.1.6.25+26.4-fabric-mc.jar` in `.libs/` → `build/libs/figurasvc-2.0.0.3+26.4.1.jar`
+- The empty access widener of the 1.21.8 build is gone in the 26.4.1 build.
 - **Voice level (`2.0.0.3`)** — only the math was taken from upstream `main`'s "Voice changing API". The voice thread and lock design above stays the same.
     - `svc:getLevel(pcm)` → 0 to 1 — RMS turned into dBFS (-127 to 0), then `(dBFS + 127) / 127` · accepts PCM tables that start at 0 or at 1
     - `svc:smoothing(level, sensitivity)` → 0 to 1 — `sensitivity × level + (1 - sensitivity) × previous` · starts again from 0 after 1 second without a call
@@ -113,6 +115,8 @@ There is a separate test branch, [`26.4.1`](https://github.com/kwangsoo-assemble
 
 > ⚠ **비공식 포크다.** 원본 제작자와 관련이 없다. 수정의 대부분은 AI 코딩 도구(Claude Code)로 작성했고
 > 유지보수자가 실제 사용으로 확인했다. 원본에 문제를 알리기 전에 이 포크 때문인지 먼저 확인해 달라.
+
+> **판** — `main` 은 Minecraft 26.4.1 판이다(아래 «26.4.1 판 (main)») · 1.21.8 판은 가지 [`1.21.8`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/1.21.8).
 
 ## 한눈에
 
@@ -167,22 +171,22 @@ There is a separate test branch, [`26.4.1`](https://github.com/kwangsoo-assemble
 | `LuaLockAccessor.java` (새) | 그 잠금을 꺼내는 인터페이스 |
 | 공통 | 아바타는 `AvatarManager.getLoadedAvatar` 로 찾는다 — `getAvatarForPlayer` 는 백엔드 조회 부작용이 있어 음성 패킷마다 부르면 안 된다 |
 
-## 26.4.1 가지 (시험판)
+## 26.4.1 판 (main)
 
-Minecraft **26.4.1** 용 시험 가지 [`26.4.1`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/26.4.1) 가 따로 있다.
-main(1.21.8)은 그대로이고, 이 README 는 두 가지(`main` · `26.4.1`)에 같은 글로 둔다.
+2026-12-18 부터 `main` 이 Minecraft **26.4.1** 판이다. 1.21.8 판은 가지 [`1.21.8`](https://github.com/kwangsoo-assemble/MCmod_FiguraSVC_quadaFork/tree/1.21.8) 로 옮겼다.
+이 README 는 두 가지(`main` · `1.21.8`)에 같은 글로 둔다. 이 절 밖의 설명은 1.21.8 판 기준이고, 여기에는 26.4.1 판에서 다른 것을 적는다.
 
 | 항목 | 값 |
 |---|---|
 | 게임 버전 | Minecraft 26.4.1 (Fabric) |
 | Java | 25 |
-| 모드 버전 | `2.0.0.3+26.4` — main 코드에 소리 크기 API 를 더했다(아래) · 빌드 틀은 26.4.1 |
-| 대상 Figura | MCmod_Figura_quadaFork 의 `26.4.1` 가지 (`0.1.6.25+26.4`) |
+| 모드 버전 | `2.0.0.3+26.4.1` — 1.21.8 판 코드에 소리 크기 API 를 더했다(아래) · 빌드 틀은 26.4.1 |
+| 대상 Figura | MCmod_Figura_quadaFork 의 `main` (26.4.1 · `0.1.6.25+26.4` jar 로 빌드) |
 | 의존 | Simple Voice Chat `2.6.27+26.4` (API `2.6.0` 으로 빌드) |
-| 릴리스 | `v2.0.0.3+26.4` — 1.21.8 판과 섞이지 않게 «Latest» 로 표시하지 않는다 |
+| 릴리스 | `v2.0.0.3+26.4.1`(2026-12-20) — `main` 의 «Latest» · 1.21.8 판 릴리스는 꼬리 없는 태그다 |
 
-- 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.3+26.4.jar`
-- main 의 빈 접근 확장(access widener)은 이 가지에 없다.
+- 빌드: JDK 25 · 매핑 없는 Loom 1.19.7(26.x 는 난독화가 없다) · Gradle 9.8 · `.libs/` 에 `figura-0.1.6.25+26.4-fabric-mc.jar` → `build/libs/figurasvc-2.0.0.3+26.4.1.jar`
+- 1.21.8 판의 빈 접근 확장(access widener)은 26.4.1 판에 없다.
 - **소리 크기 (`2.0.0.3`)** — 원작 main 의 «Voice changing API» 에서 셈만 옮겼다. 음성 스레드 · 잠금 구조는 위와 같다.
     - `svc:getLevel(pcm)` → 0 ~ 1 — RMS 를 dBFS(-127 ~ 0)로 바꿔 `(dBFS + 127) / 127` · PCM 표는 0 번부터 · 1 번부터 둘 다 받는다
     - `svc:smoothing(level, sensitivity)` → 0 ~ 1 — `sensitivity × level + (1 - sensitivity) × 앞 값` · 1 초 안 부르면 0 부터
